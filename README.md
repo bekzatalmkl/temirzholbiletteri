@@ -37,6 +37,9 @@ mvn compile exec:java         # қолданбаны іске қосу
 VS Code-та: `Main.java` → **Run** (немесе `.vscode/launch.json`, «ҚТЖ Main»).
 Бағдарлама логинсіз бірден мәзірге кіреді.
 
+<img width="327" height="350" alt="image" src="https://github.com/user-attachments/assets/8aec9744-6929-4f22-b052-722aaac2b987" />
+
+
 Windows-та кирилл әріптері дұрыс шықпаса, терминалда `chcp 65001` жазыңыз.
 
 ## Талаптар → қайда орындалған
