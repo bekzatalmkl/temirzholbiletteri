@@ -28,6 +28,11 @@ src/main/java/kz/ktzh/
   ui/         ConsoleApp
   Main.java
 ```
+## Application Preview
+
+The main menu of the KTZH Railway System.
+
+![KTZH Railway System Main Menu](docs/images/ktzh-menu.png)
 
 ## Іске қосу командалары
 ```

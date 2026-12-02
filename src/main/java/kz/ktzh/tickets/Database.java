@@ -40,8 +40,37 @@ public class Database implements AutoCloseable {
             st.execute("CREATE TABLE IF NOT EXISTS refunds ("
                     + "id INTEGER PRIMARY KEY AUTOINCREMENT, ticket_id INTEGER NOT NULL, "
                     + "amount INTEGER NOT NULL, refunded_at TEXT NOT NULL)");
+            st.execute("CREATE TABLE IF NOT EXISTS stations ("
+        + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+        + "name TEXT NOT NULL UNIQUE)");
+
+st.execute("CREATE TABLE IF NOT EXISTS trains ("
+        + "id TEXT PRIMARY KEY, "
+        + "name TEXT NOT NULL, "
+        + "departure TEXT NOT NULL)");
+
+st.execute("CREATE TABLE IF NOT EXISTS train_stops ("
+        + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+        + "train_id TEXT NOT NULL, "
+        + "station_id INTEGER NOT NULL, "
+        + "stop_order INTEGER NOT NULL, "
+        + "FOREIGN KEY(train_id) REFERENCES trains(id), "
+        + "FOREIGN KEY(station_id) REFERENCES stations(id), "
+        + "UNIQUE(train_id, stop_order))");
+
+st.execute("CREATE TABLE IF NOT EXISTS wagons ("
+        + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+        + "train_id TEXT NOT NULL, "
+        + "wagon_number INTEGER NOT NULL, "
+        + "wagon_type TEXT NOT NULL, "
+        + "seat_count INTEGER NOT NULL, "
+        + "price_multiplier REAL NOT NULL, "
+        + "FOREIGN KEY(train_id) REFERENCES trains(id), "
+        + "UNIQUE(train_id, wagon_number))");        
+            st.execute("DROP TABLE IF EXISTS test_connection");        
         }
     }
+    
 
     @Override
     public void close() {
