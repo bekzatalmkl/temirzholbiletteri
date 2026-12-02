@@ -1,4 +1,5 @@
-target/
+﻿target/
+.vscode/
 .idea/
 *.class
-ktzh.db
+*.log
