@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Маршрут — Trainy ҚТЖ</title><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="shell"><nav id="nav"></nav>
+<div class="page"><h1>Маршрут және орын таңдау</h1><form class="search" action="route.html"><select name="from" id="from" aria-label="Қайдан"></select><select name="to" id="to" aria-label="Қайда"></select><button>Іздеу</button></form></div><main><h2>Ең қысқа маршрут</h2><div class="card"><div class="route" id="path"></div><p class="meta" id="info"></p></div><h2>Орын таңдау</h2><div class="card"><p class="meta">Әр орын бағыттың әр бөлігінде бөлек сатылады: сұр орын — осы бөліктердің бірінде бос емес.</p><div class="seats" id="seats"></div><button class="buy" id="buy">Билет алу</button><p class="meta" id="msg"></p></div></main>
+</div><footer id="foot"></footer><script src="app.js"></script><script>
+const q=new URLSearchParams(location.search),a=q.get("from")||"Алматы",b=q.get("to")||"Астана";
+fill("from",S.includes(a)?a:"Алматы");fill("to",S.includes(b)?b:"Астана");
+const A=$("from").value,B=$("to").value;let pick=null;
+const cur=A===B?null:dijkstra(A,B);
+if(!cur){$("path").textContent=A===B?"Жөнелу және келу станциялары әртүрлі болуы керек.":"Маршрут табылмады.";$("buy").hidden=true}
+else{$("path").innerHTML=cur.r.map(s=>'<span class="chip">'+s+'</span>').join("<i>→</i>");
+$("info").textContent="Қашықтық: "+cur.km+" км · Бөліктер: "+(cur.r.length-1)+" · Баға: "+price(cur.km)+" ₸"}
+function draw(){const box=$("seats");box.innerHTML="";if(!cur)return;const sg=segs(cur.r);
+for(let i=1;i<=N;i++){const busy=sg.some(k=>sold[i].includes(k)),x=document.createElement("button");
+x.className="seat"+(busy?" x":"")+(pick===i?" sel":"");x.textContent=i;x.disabled=busy;x.onclick=()=>{pick=i;draw()};box.append(x)}}
+$("buy").onclick=()=>{if(!pick)return $("msg").textContent="Орынды таңдаңыз.";
+segs(cur.r).forEach(k=>sold[pick].push(k));sv("ktzh_sold",sold);
+tickets.push({id:Date.now()%100000,route:cur.r.join(" → "),seat:pick,price:price(cur.km),sg:segs(cur.r),rev:false});sv("ktzh_tk",tickets);location.href="tickets.html"};
+draw();</script></body></html>

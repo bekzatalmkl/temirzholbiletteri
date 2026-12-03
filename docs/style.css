@@ -1,0 +1,60 @@
+:root{--y:#ffd91a;--b1:#1560d6;--b2:#0a3a9c;--ink:#fff;--mut:#b8cdf5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Quicksand,Montserrat,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 30% 20%,#12307a,#07163f 70%) fixed;padding:5vh 4vw;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;right:-60px;top:-30px;width:46vw;height:130px;background:var(--y);border-radius:70px;transform:rotate(-28deg) translate(10%,10%);z-index:0}
+body::after{content:"";position:fixed;left:-90px;bottom:-110px;width:240px;height:240px;background:var(--y);border-radius:50% 70% 50% 50%;z-index:0}
+.shell{position:relative;z-index:1;max-width:1100px;margin:0 auto;border-radius:18px;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 20px 60px #0008;overflow:hidden;min-height:70vh}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:22px 32px}
+nav .logo{font-weight:700;font-size:20px;color:#fff;text-decoration:none;margin-right:auto}
+nav .logo i{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--y);vertical-align:-4px;margin:0 2px}
+nav a{color:#e6efff;text-decoration:none;font-size:13px;font-weight:700;padding:4px 0}
+nav a.on{border-bottom:2px solid var(--y)}
+nav a.btn{background:var(--y);color:#10246a;padding:7px 20px;border-radius:20px;box-shadow:0 4px 10px #0004}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:10px;padding:30px 40px 40px}
+h1{margin:0 0 14px;font-size:clamp(28px,5vw,44px);font-weight:700}
+.hero p,.page p{color:var(--mut);font-size:13px;line-height:1.6;margin:0 0 20px}
+.search{display:flex;flex-direction:column;gap:10px;max-width:300px}
+.search select{border:0;padding:12px 14px;font:inherit;font-size:13px;border-radius:10px;background:#ffffff26;color:#fff}
+.search option{color:#10246a}
+.search button,.buy{border:0;background:var(--y);color:#10246a;font:inherit;font-weight:700;padding:11px 28px;border-radius:20px;box-shadow:0 4px 10px #0004;cursor:pointer;align-self:flex-start}
+.scene{width:100%;height:auto}
+.page{padding:20px 40px 0}
+.page h1{font-size:clamp(22px,4vw,32px)}
+.page .search{flex-direction:row;flex-wrap:wrap;max-width:620px}
+.page .search select{flex:1 1 140px}
+main{padding:10px 40px 40px}
+h2{font-size:16px;margin:26px 0 12px;color:var(--y)}
+.card{background:#ffffff1c;border-radius:14px;padding:18px;backdrop-filter:blur(4px)}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
+.route i{font-style:normal;color:var(--y)}
+.chip{background:var(--y);color:#10246a;border-radius:14px;padding:4px 12px;font-size:13px}
+.meta{color:var(--mut);font-size:13px;margin:8px 0 0}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin-top:14px}
+.seat{border:0;border-radius:8px;padding:12px 0;font:inherit;font-weight:700;font-size:13px;background:#2fbf86;color:#fff;cursor:pointer}
+.seat.x{background:#ffffff26;color:#ffffff80;cursor:not-allowed}
+.seat.sel{background:var(--y);color:#10246a}
+.buy{margin-top:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{text-align:left;padding:10px 6px;border-bottom:1px solid #ffffff2e}
+.ret{border:1.5px solid var(--y);background:none;color:var(--y);border-radius:16px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.wrap{overflow-x:auto}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:0 40px 40px}
+.cards3 a{display:block;text-decoration:none;color:#fff;font-size:13px}
+.cards3 b{display:block;margin-bottom:6px;color:var(--y);font-size:15px}
+.logos{display:none}
+footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:12px;padding:18px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:20px}.page,main,.cards3{padding-left:20px;padding-right:20px}nav{padding:18px 20px}}
+
+.scene .arch{animation:mv 5s linear infinite}
+.scene .ties{animation:tie .45s linear infinite}
+.scene .enter{animation:enter 1.8s cubic-bezier(.15,.8,.25,1) both}
+.scene .bob{animation:bob .5s ease-in-out infinite alternate}
+.scene .sl{animation:sl 1s linear infinite}
+.scene .pa{animation:pb 1.1s ease-in-out infinite alternate}
+@keyframes mv{to{transform:translateX(-80px)}}
+@keyframes tie{to{transform:translateX(-30px)}}
+@keyframes enter{from{transform:translateX(-700px)}to{transform:none}}
+@keyframes bob{to{transform:translateY(-2px)}}
+@keyframes sl{from{transform:translateX(60px);opacity:0}30%{opacity:.7}to{transform:translateX(-120px);opacity:0}}
+@keyframes pb{to{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
